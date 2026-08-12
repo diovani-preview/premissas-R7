@@ -1,0 +1,194 @@
+:root{
+  --navy:#082d66;
+  --navy-2:#0e3e82;
+  --text:#172238;
+  --muted:#667085;
+  --paper:#fbfbf9;
+  --teal:#04988d;
+  --teal-soft:#e9f8f5;
+  --cyan:#0a7fa3;
+  --cyan-soft:#e9f6fb;
+  --orange:#ed8500;
+  --orange-soft:#fff4e7;
+  --line:#dde3ea;
+  --shadow:0 18px 45px rgba(9,35,74,.13);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(4,152,141,.07), transparent 28%),
+    radial-gradient(circle at 92% 10%, rgba(237,133,0,.08), transparent 28%),
+    #f3f5f8;
+}
+button{font:inherit}
+.page-shell{padding:28px}
+.board{
+  width:min(1480px,100%);
+  min-height:min(820px,calc(100vh - 56px));
+  margin:auto;
+  padding:34px 38px 28px;
+  border:1px solid rgba(8,45,102,.08);
+  border-radius:28px;
+  background:rgba(255,255,255,.92);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero{text-align:center}
+.eyebrow{
+  display:inline-block;
+  padding:7px 13px;
+  border-radius:999px;
+  color:var(--navy);
+  background:#edf3fb;
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.hero h1{
+  margin:14px auto 6px;
+  color:var(--navy);
+  font-size:clamp(2rem,4vw,4rem);
+  line-height:1;
+  letter-spacing:-.04em;
+  font-weight:900;
+}
+.subtitle{
+  margin:0 auto 15px;
+  color:#4d5869;
+  font-size:clamp(1rem,1.5vw,1.22rem);
+}
+.identity-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.identity-row span{
+  padding:7px 12px;
+  border:1px solid #e3e7ed;
+  border-radius:999px;
+  background:#fff;
+  font-size:.88rem;
+}
+.identity-row .proficiency{
+  color:#fff;
+  border-color:var(--navy);
+  background:var(--navy);
+}
+
+.dimensions{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 230px 1fr;
+  grid-template-areas:
+    "ped hub tech"
+    "admin admin admin";
+  gap:20px 24px;
+  align-items:start;
+  margin-top:28px;
+}
+.dimension-card{
+  min-width:0;
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(18,42,78,.08);
+}
+.pedagogy{grid-area:ped;border-top:6px solid var(--teal)}
+.technical{grid-area:tech;border-top:6px solid var(--cyan)}
+.administrative{
+  grid-area:admin;
+  width:min(760px,100%);
+  justify-self:center;
+  border-top:6px solid var(--orange);
+}
+.card-head{display:flex;align-items:center;gap:13px}
+.icon{
+  width:48px;height:48px;display:grid;place-items:center;
+  border-radius:50%;color:#fff;font-size:1.45rem;font-weight:900;
+  box-shadow:0 7px 15px rgba(0,0,0,.12)
+}
+.pedagogy .icon{background:var(--teal)}
+.technical .icon{background:var(--cyan)}
+.administrative .icon{background:var(--orange)}
+.mini{display:block;color:#7c8796;font-size:.72rem;font-weight:900;letter-spacing:.12em}
+.card-head h2{margin:2px 0 0;font-size:1.55rem;line-height:1;color:var(--navy)}
+.card-summary{margin:14px 0 16px;color:#626e7e;line-height:1.45;font-size:.95rem}
+.topics{display:grid;gap:9px}
+.topic{
+  width:100%;display:grid;gap:2px;text-align:left;cursor:pointer;
+  padding:12px 14px;border:1px solid transparent;border-radius:14px;
+  color:var(--text);background:#f7f9fb;transition:.2s ease;
+}
+.topic span{font-weight:800;font-size:.98rem}
+.topic small{color:#6c7685;font-size:.82rem;line-height:1.25}
+.pedagogy .topic:hover,.pedagogy .topic:focus-visible{background:var(--teal-soft);border-color:rgba(4,152,141,.35);transform:translateY(-1px)}
+.technical .topic:hover,.technical .topic:focus-visible{background:var(--cyan-soft);border-color:rgba(10,127,163,.35);transform:translateY(-1px)}
+.administrative .topic:hover,.administrative .topic:focus-visible{background:var(--orange-soft);border-color:rgba(237,133,0,.35);transform:translateY(-1px)}
+.topic:focus-visible{outline:3px solid rgba(8,45,102,.18);outline-offset:2px}
+
+.hub{
+  grid-area:hub;
+  align-self:center;
+  justify-self:center;
+  width:210px;height:210px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:10px solid #fff;border-radius:50%;
+  color:#fff;background:linear-gradient(145deg,var(--navy-2),#061f4a);
+  box-shadow:0 14px 30px rgba(8,45,102,.24),0 0 0 1px #cdd7e5;
+}
+.hub-icon svg{width:84px;height:84px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hub strong{margin-top:4px;font-size:1.25rem;letter-spacing:.04em}
+.hub span{font-size:.75rem;letter-spacing:.2em;opacity:.8}
+
+.highlight{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-top:22px;padding:14px 18px;border-radius:17px;
+  color:#fff;background:linear-gradient(90deg,#062653,var(--navy));
+}
+.highlight-icon{font-size:1.5rem;color:#ffd16a}
+.highlight p{margin:0;font-size:clamp(.92rem,1.3vw,1.05rem);line-height:1.4}
+
+.modal{position:fixed;inset:0;display:none;z-index:50}
+.modal.is-open{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(4,17,39,.68);backdrop-filter:blur(5px)}
+.modal-card{
+  position:relative;z-index:1;width:min(660px,calc(100% - 28px));
+  margin:clamp(70px,10vh,120px) auto 0;padding:30px;
+  border-radius:24px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.28)
+}
+.close{
+  position:absolute;right:18px;top:14px;width:40px;height:40px;border:0;border-radius:50%;
+  cursor:pointer;font-size:1.8rem;line-height:1;color:#475467;background:#f1f3f6
+}
+.modal-label{font-size:.73rem;font-weight:900;letter-spacing:.12em;color:var(--teal)}
+.modal-card h3{margin:8px 46px 12px 0;color:var(--navy);font-size:1.55rem}
+.modal-card p{margin:0;color:#414d5e;line-height:1.65;font-size:1rem}
+.evidence-ref{margin-top:18px;padding:11px 13px;border-radius:12px;background:#f2f6fb;color:#315079;font-size:.88rem;font-weight:700}
+.source{margin-top:15px!important;padding-top:13px;border-top:1px solid #e5e8ed;color:#7b8492!important;font-size:.78rem!important}
+body.modal-open{overflow:hidden}
+
+@media (max-width:980px){
+  .page-shell{padding:14px}
+  .board{padding:26px 18px}
+  .dimensions{grid-template-columns:1fr 1fr;grid-template-areas:"hub hub" "ped tech" "admin admin"}
+  .hub{width:170px;height:170px}
+  .hub-icon svg{width:66px;height:66px}
+}
+@media (max-width:700px){
+  .hero h1{font-size:2.05rem}
+  .dimensions{display:flex;flex-direction:column;align-items:stretch}
+  .hub{order:-1;width:148px;height:148px;align-self:center}
+  .hub-icon svg{width:54px;height:54px}
+  .dimension-card,.administrative{width:100%}
+  .identity-row span{font-size:.78rem}
+  .highlight{align-items:flex-start}
+}
